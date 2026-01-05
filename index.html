@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Ring - Your body, in focus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="samsung.png" alt="Samsung">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#specs">Specs</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="background.webp" alt="" class="hero-bg-image">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="fade-in">Galaxy Ring</span>
+                </h1>
+                <div style="height: 60px;"></div>
+                <a href="#waitlist" class="btn btn-primary fade-in delay-3">Join the Waitlist</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <!-- Sleep -->
+            <div class="feature-block">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="feature-title">Sleep, clarified.</h2>
+                    <p class="feature-description">Wake up to a deeper understanding of rest.</p>
+                </div>
+                <div class="feature-visual sleep-visual">
+                    <div class="data-viz">
+                        <div class="sleep-graph"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recovery -->
+            <div class="feature-block reverse">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h2 class="feature-title">Recovery you can feel.</h2>
+                    <p class="feature-description">Balance your output with data-driven readiness.</p>
+                </div>
+                <div class="feature-visual recovery-visual">
+                    <div class="readiness-score">
+                        <svg class="circular-progress" viewBox="0 0 200 200">
+                            <circle class="progress-bg" cx="100" cy="100" r="85"></circle>
+                            <circle class="progress-fill" cx="100" cy="100" r="85"></circle>
+                        </svg>
+                        <div class="score-text">85</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stress -->
+            <div class="feature-block">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="feature-title">Stress, made visible.</h2>
+                    <p class="feature-description">Real-time signals for a calmer state of mind.</p>
+                </div>
+                <div class="feature-visual stress-visual">
+                    <div class="stress-indicator">
+                        <div class="pulse-wave"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="feature-block reverse">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="feature-title">Temperature & trends.</h2>
+                    <p class="feature-description">Subtle shifts reveal the bigger picture.</p>
+                </div>
+                <div class="feature-visual temp-visual">
+                    <div class="temp-chart">
+                        <canvas id="tempCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment -->
+            <div class="feature-block">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h2 class="feature-title">Tap-to-pay, optional.</h2>
+                    <p class="feature-description">Leave your wallet behind. Keep your style.</p>
+                </div>
+                <div class="feature-visual payment-visual">
+                    <div class="nfc-animation">
+                        <div class="nfc-wave"></div>
+                        <div class="nfc-wave"></div>
+                        <div class="nfc-wave"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Bullets -->
+    <section class="tech-bullets">
+        <div class="container">
+            <h2 class="section-title">Engineered for precision</h2>
+            <div class="bullets-grid">
+                <div class="bullet-item">
+                    <div class="bullet-icon">⚡</div>
+                    <h3>Medical-grade titanium</h3>
+                    <p>Alloy construction for durability</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">📊</div>
+                    <h3>Research-grade sensors</h3>
+                    <p>For precise metrics you can trust</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">🫁</div>
+                    <h3>Blood oxygen monitoring</h3>
+                    <p>Continuous tracking 24/7</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">💓</div>
+                    <h3>Heart rate variability</h3>
+                    <p>Advanced HRV tracking</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">💳</div>
+                    <h3>Seamless NFC</h3>
+                    <p>Secure payment integration</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">✨</div>
+                    <h3>PVD coating</h3>
+                    <p>Lightweight, scratch-resistant</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">📳</div>
+                    <h3>Haptic alerts</h3>
+                    <p>Discreet notifications</p>
+                </div>
+                <div class="bullet-item">
+                    <div class="bullet-icon">🏃</div>
+                    <h3>Auto-detection</h3>
+                    <p>Automatic workout tracking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section id="specs" class="specs-section">
+        <div class="container">
+            <h2 class="section-title">Technical Specifications</h2>
+            <div class="specs-table">
+                <div class="spec-row">
+                    <div class="spec-label">Materials</div>
+                    <div class="spec-value">Aerospace-grade titanium with PVD coating</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Sensors</div>
+                    <div class="spec-value">Dual-LED PPG, NTC thermistor, 6-axis IMU</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Battery Life</div>
+                    <div class="spec-value">6 to 8 days on a single charge</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Water Resistance</div>
+                    <div class="spec-value">Rated for depths up to 100 meters</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Finishes</div>
+                    <div class="spec-value">
+                        <div class="finish-swatches">
+                            <span class="swatch graphite" title="Graphite"></span>
+                            <span class="swatch silver" title="Silver"></span>
+                            <span class="swatch gold" title="Gold"></span>
+                            <span class="swatch rose-gold" title="Rose Gold"></span>
+                            <span class="swatch stealth" title="Stealth"></span>
+                            <span class="swatch mirror" title="Mirror"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Sizes</div>
+                    <div class="spec-value">US 6–13 (Sizing kit included)</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Charging</div>
+                    <div class="spec-value">Wireless induction via dedicated dock</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Compatibility</div>
+                    <div class="spec-value">Pairs seamlessly with iOS and Android</div>
+                </div>
+                <div class="spec-row highlight">
+                    <div class="spec-label">Subscription</div>
+                    <div class="spec-value">No subscription required. Your data is yours.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="reviews" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What early users say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">It fits so naturally I forget it's there.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <div class="author-name">Sarah M.</div>
+                            <div class="author-title">Beta Tester</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">The recovery data finally matches how I feel.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <div class="author-name">James K.</div>
+                            <div class="author-title">Professional Athlete</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">Checking my stress levels has become a daily habit.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <div class="author-name">Maya P.</div>
+                            <div class="author-title">Wellness Coach</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Waitlist -->
+    <section id="waitlist" class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Join the inner circle.</h2>
+                <p class="cta-subtitle">Be the first to wear the future of health.</p>
+                <form class="waitlist-form" id="waitlistForm">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+                    </div>
+                    <p class="form-disclaimer">We respect your privacy. No spam, just updates.</p>
+                </form>
+                <div class="success-message" id="successMessage">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <p>You're on the list! We'll be in touch soon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">Ring</div>
+                    <p>The most personal piece of technology.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <ul>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#specs">Specifications</a></li>
+                            <li><a href="#reviews">Reviews</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Privacy</a></li>
+                            <li><a href="#">Terms</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="#">Instagram</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="#">Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Ring. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
